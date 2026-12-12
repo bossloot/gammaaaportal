@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 60% 97%;
+    --foreground: 20 29% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 20 29% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 29% 13%;
+    --primary: 14 88% 42%;
+    --primary-foreground: 40 60% 98%;
+    --secondary: 40 52% 92%;
+    --secondary-foreground: 20 29% 18%;
+    --muted: 40 45% 94%;
+    --muted-foreground: 22 17% 38%;
+    --accent: 42 79% 91%;
+    --accent-foreground: 20 29% 15%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 36 38% 86%;
+    --input: 36 34% 82%;
+    --ring: 14 88% 42%;
+    --radius: 0.75rem;
+  }
+  * { @apply border-border; }
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-background text-foreground font-sans antialiased; font-feature-settings: "ss01", "cv11"; }
+  h1, h2, h3 { @apply font-display; letter-spacing: -0.01em; }
+  ::selection { background: #FAC8AE; color: #3B0D05; }
+  :focus-visible { outline: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+}
+
+@layer components {
+  .brand-gradient { background: radial-gradient(120% 90% at 20% 0%, #E35A27 0%, #C8360D 45%, #9E270A 100%); }
+  .brand-gradient-soft { background: linear-gradient(160deg, #D9451A 0%, #B92F0C 60%, #932409 100%); }
+  .cream-paper {
+    background-color: #FBF6EC;
+    background-image: radial-gradient(rgba(201,146,31,.07) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .gold-text { background: linear-gradient(180deg, #F5DE9C, #E2AF3A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hairline-gold { background: linear-gradient(90deg, transparent, #E2AF3A 20%, #E2AF3A 80%, transparent); }
+  .scrollbar-thin { scrollbar-width: thin; scrollbar-color: #DCC79C transparent; }
+  .pillar-pattern {
+    background-image:
+      linear-gradient(90deg, rgba(255,255,255,.05) 0 14px, transparent 14px 56px);
+    background-size: 56px 100%;
+  }
+}
+
+/* Hide the design-review screen switcher while a dialog or sheet is open */
+body[data-scroll-locked] .proto-nav { display: none; }
